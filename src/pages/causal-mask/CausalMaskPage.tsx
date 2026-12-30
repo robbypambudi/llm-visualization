@@ -1,5 +1,6 @@
 import { chapterNumber } from '../../chapters'
 import { BlockMap } from '../../components/BlockMap'
+import { Exercises } from '../../components/Exercises'
 import { Takeaway } from '../../components/Prose'
 import type { ChartTheme } from '../../lib/theme'
 import { ExamplesSection } from './ExamplesSection'
@@ -7,6 +8,7 @@ import { HowToMaskSection } from './HowToMaskSection'
 import { LeakSection } from './LeakSection'
 import { TriangleSection } from './TriangleSection'
 import { VariantsSection } from './VariantsSection'
+import { CAUSAL_MASK_EXERCISES } from './exercises'
 
 export function CausalMaskPage({ theme }: { theme: ChartTheme }) {
   return (
@@ -79,9 +81,11 @@ export function CausalMaskPage({ theme }: { theme: ChartTheme }) {
         <Takeaway>Masker causal membuat cara model belajar sama dengan cara model menulis: selalu dari kiri ke kanan.</Takeaway>
       </section>
 
+      <Exercises num={7} questions={CAUSAL_MASK_EXERCISES} />
+
       <section className="section" id="refs">
         <h2>
-          <span className="section-num">7</span>Referensi
+          <span className="section-num">8</span>Referensi
         </h2>
         <ul className="refs">
           <li>

@@ -1,4 +1,5 @@
 import { chapterNumber } from '../../chapters'
+import { Exercises } from '../../components/Exercises'
 import { Deep, Takeaway } from '../../components/Prose'
 import { Tex } from '../../components/Tex'
 import type { ChartTheme } from '../../lib/theme'
@@ -7,6 +8,7 @@ import { LookupSection } from './LookupSection'
 import { SimilaritySection } from './SimilaritySection'
 import { SizeSection } from './SizeSection'
 import { TrainingSection } from './TrainingSection'
+import { TOKEN_EMBEDDING_EXERCISES } from './exercises'
 
 export function TokenEmbeddingPage({ theme }: { theme: ChartTheme }) {
   return (
@@ -128,9 +130,11 @@ export function TokenEmbeddingPage({ theme }: { theme: ChartTheme }) {
         <Takeaway>Makna dalam LLM bukan diberikan, tetapi dipelajari dari cara kata-kata dipakai bersama.</Takeaway>
       </section>
 
+      <Exercises num={9} questions={TOKEN_EMBEDDING_EXERCISES} />
+
       <section className="section" id="refs">
         <h2>
-          <span className="section-num">9</span>Referensi
+          <span className="section-num">10</span>Referensi
         </h2>
         <ul className="refs">
           <li>Firth, J. R. (1957). A Synopsis of Linguistic Theory 1930–1955 — sumber kutipan “company it keeps”.</li>

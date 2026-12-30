@@ -1243,3 +1243,148 @@ input[type='range'] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ---------- exercises ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ex-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.ex-card {
+  max-width: 820px;
+}
+.ex-card p {
+  margin: 0 0 10px;
+}
+.ex-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+}
+.ex-head h3 {
+  font-size: 16px;
+}
+.ex-kind {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.ex-prompt {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.ex-prompt strong {
+  color: var(--text-primary);
+}
+.ex-options {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.ex-option {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ex-option:hover {
+  background: var(--surface-2);
+}
+.ex-option:has(input:checked:enabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.ex-option:has(input:disabled) {
+  cursor: default;
+}
+.ex-option.ex-option-yes {
+  border-color: var(--series-3);
+  background: color-mix(in srgb, var(--series-3) 12%, transparent);
+}
+.ex-option.ex-option-no {
+  border-color: var(--div-pos);
+  background: color-mix(in srgb, var(--div-pos) 8%, transparent);
+}
+.ex-option input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+.ex-letter {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.ex-why {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+.ex-number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.ex-number .text-input {
+  width: 160px;
+  font-family: var(--font-mono);
+}
+.ex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 14px;
+}
+.ex-submit:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.ex-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ex-feedback {
+  margin-top: 14px;
+  padding: 12px 14px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+.ex-feedback strong {
+  color: var(--text-primary);
+}
+.ex-feedback.ex-solved {
+  border-color: var(--series-3);
+}
+.ex-feedback.ex-revealed {
+  border-color: var(--div-pos);
+}
+.ex-sources {
+  font-size: 13px;
+}

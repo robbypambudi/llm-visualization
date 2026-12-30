@@ -1,5 +1,6 @@
 import { chapterNumber } from '../../chapters'
 import { BlockMap } from '../../components/BlockMap'
+import { Exercises } from '../../components/Exercises'
 import { Takeaway } from '../../components/Prose'
 import { Tex } from '../../components/Tex'
 import type { ChartTheme } from '../../lib/theme'
@@ -7,6 +8,7 @@ import { ActivationSection } from './ActivationSection'
 import { NonlinearSection } from './NonlinearSection'
 import { RoleSection } from './RoleSection'
 import { WidthSection } from './WidthSection'
+import { FEED_FORWARD_EXERCISES } from './exercises'
 
 export function FeedForwardPage({ theme }: { theme: ChartTheme }) {
   return (
@@ -90,9 +92,11 @@ export function FeedForwardPage({ theme }: { theme: ChartTheme }) {
         <Takeaway>Satu blok Transformer = berdiskusi (attention) lalu berpikir (MLP), masing-masing menambahkan catatan ke jalur residual. Ulangi puluhan kali.</Takeaway>
       </section>
 
+      <Exercises num={6} questions={FEED_FORWARD_EXERCISES} />
+
       <section className="section" id="refs">
         <h2>
-          <span className="section-num">6</span>Referensi
+          <span className="section-num">7</span>Referensi
         </h2>
         <ul className="refs">
           <li>

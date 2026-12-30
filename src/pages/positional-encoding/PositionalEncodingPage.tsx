@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { Field, Segmented, Slider } from '../../components/Controls'
+import { Exercises } from '../../components/Exercises'
 import { chapterNumber } from '../../chapters'
 import type { ChartTheme } from '../../lib/theme'
 import { AddEmbeddingSection } from './AddEmbeddingSection'
@@ -14,6 +15,7 @@ import { VariantsSection } from './VariantsSection'
 import { WavesSection } from './WavesSection'
 import { WhyPosition } from './WhyPosition'
 import { BASE_OPTIONS, DEFAULT_PARAMS, D_OPTIONS, type PeParams } from './state'
+import { POSITIONAL_ENCODING_EXERCISES } from './exercises'
 
 export function PositionalEncodingPage({ theme }: { theme: ChartTheme }) {
   const [params, setParams] = useState<PeParams>(DEFAULT_PARAMS)
@@ -107,9 +109,11 @@ export function PositionalEncodingPage({ theme }: { theme: ChartTheme }) {
       <VariantsSection params={params} theme={theme} />
       <ClosingSection />
 
+      <Exercises num={12} questions={POSITIONAL_ENCODING_EXERCISES} />
+
       <section className="section" id="refs">
         <h2>
-          <span className="section-num">12</span>Referensi
+          <span className="section-num">13</span>Referensi
         </h2>
         <ul className="refs">
           <li>

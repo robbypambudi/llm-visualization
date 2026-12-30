@@ -6,7 +6,7 @@ Dibangun dengan Vite + React + TypeScript; rumus ditampilkan dengan KaTeX.
 ```bash
 npm install
 npm run dev     # server pengembangan
-npm test        # uji matematika, BPE, model mini, attention, norm, simulasi (vitest)
+npm test        # uji matematika, BPE, model mini, attention, norm, simulasi, kunci soal (vitest)
 npm run build   # typecheck + build produksi
 ```
 
@@ -23,8 +23,9 @@ src/
   lib/causal.ts               cara-cara memasang masker causal (+ tes)
   lib/deepstack.ts            simulasi tumpukan lapisan biasa vs residual (+ tes)
   lib/mlp.ts                  kuadrat terkecil untuk demo tekukan MLP (+ tes)
+  lib/exercise.ts             penilaian soal latihan, batas 3 kali salah, simpan progres (+ tes)
   lib/color.ts, lib/theme.ts  skala warna diverging (OKLab) & tema terang/gelap
-  components/                 Sidebar, Heatmap (canvas), LineChart (SVG), BlockMap, kontrol, Tex
+  components/                 Sidebar, Heatmap (canvas), LineChart (SVG), BlockMap, kontrol, Tex, Exercises
   pages/tokenization/         bab 1, satu file per bagian halaman
   pages/token-embedding/      bab 2
   pages/positional-encoding/  bab 3
@@ -33,10 +34,18 @@ src/
   pages/multi-head/           bab 6
   pages/residual-norm/        bab 7
   pages/feed-forward/         bab 8
+  pages/*/exercises.ts        soal latihan tiap bab
+  pages/exercises.test.ts     cek format soal dan hitung ulang kunci jawaban
 ```
 
 Menambah bab baru: ubah `status` di `src/chapters.ts` menjadi `'ready'`, buat
 folder di `src/pages/`, lalu daftarkan halamannya di `src/App.tsx`.
+
+Menambah soal latihan: tambahkan objek ke `exercises.ts` di folder babnya. Ada tiga jenis soal: `choice` (satu
+jawaban, minimal 5 pilihan), `multi` (pilih semua yang benar), dan `numeric` (hitungan dengan toleransi). Teksnya
+mendukung `$rumus$`, `$$rumus blok$$` (paragraf sendiri), `**tebal**`, dan kode dengan backtick. Kalau kuncinya bisa
+dihitung, tambahkan juga hitungannya di `src/pages/exercises.test.ts`. Progres pembaca disimpan di `localStorage`
+menurut `id` soal, jadi jangan mengganti `id` yang sudah terbit.
 
 Catatan deploy (Cloudflare Pages memakai npm 10): saat menambah dependensi, pakai
 `npx npm@10.9.2 install <paket>` atau cek dengan `npx npm@10.9.2 ci --dry-run`

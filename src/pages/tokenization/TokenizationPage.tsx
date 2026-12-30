@@ -1,4 +1,5 @@
 import { chapterNumber } from '../../chapters'
+import { Exercises } from '../../components/Exercises'
 import { Takeaway } from '../../components/Prose'
 import { BpeSection } from './BpeSection'
 import { LanguageSection } from './LanguageSection'
@@ -7,6 +8,7 @@ import { RealTokenizerSection } from './RealTokenizerSection'
 import { SchemesSection } from './SchemesSection'
 import { VariantsSection } from './VariantsSection'
 import { WhyTokens } from './WhyTokens'
+import { TOKENIZATION_EXERCISES } from './exercises'
 
 export function TokenizationPage() {
   return (
@@ -79,9 +81,11 @@ export function TokenizationPage() {
         <Takeaway>Tokenizer menentukan cara model melihat bahasa, bahkan sebelum model belajar apa pun.</Takeaway>
       </section>
 
+      <Exercises num={9} questions={TOKENIZATION_EXERCISES} />
+
       <section className="section" id="refs">
         <h2>
-          <span className="section-num">9</span>Referensi
+          <span className="section-num">10</span>Referensi
         </h2>
         <ul className="refs">
           <li>

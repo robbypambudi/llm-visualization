@@ -1,11 +1,13 @@
 import { chapterNumber } from '../../chapters'
 import { BlockMap } from '../../components/BlockMap'
+import { Exercises } from '../../components/Exercises'
 import { Takeaway } from '../../components/Prose'
 import type { ChartTheme } from '../../lib/theme'
 import { DepthSection } from './DepthSection'
 import { NormSection } from './NormSection'
 import { PlacementSection } from './PlacementSection'
 import { ResidualSection } from './ResidualSection'
+import { RESIDUAL_NORM_EXERCISES } from './exercises'
 
 export function ResidualNormPage({ theme }: { theme: ChartTheme }) {
   return (
@@ -70,9 +72,11 @@ export function ResidualNormPage({ theme }: { theme: ChartTheme }) {
         <Takeaway>Residual menjaga informasi tetap mengalir, normalisasi menjaga angkanya tetap wajar.</Takeaway>
       </section>
 
+      <Exercises num={6} questions={RESIDUAL_NORM_EXERCISES} />
+
       <section className="section" id="refs">
         <h2>
-          <span className="section-num">6</span>Referensi
+          <span className="section-num">7</span>Referensi
         </h2>
         <ul className="refs">
           <li>

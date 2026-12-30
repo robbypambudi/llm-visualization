@@ -1,11 +1,13 @@
 import { chapterNumber } from '../../chapters'
 import { BlockMap } from '../../components/BlockMap'
+import { Exercises } from '../../components/Exercises'
 import { Takeaway } from '../../components/Prose'
 import type { ChartTheme } from '../../lib/theme'
 import { BudgetSection } from './BudgetSection'
 import { GqaSection } from './GqaSection'
 import { PatternsSection } from './PatternsSection'
 import { SplitSection } from './SplitSection'
+import { MULTI_HEAD_EXERCISES } from './exercises'
 
 export function MultiHeadPage({ theme }: { theme: ChartTheme }) {
   return (
@@ -78,9 +80,11 @@ export function MultiHeadPage({ theme }: { theme: ChartTheme }) {
         <Takeaway>Lebih baik beberapa kepala dengan pertanyaan berbeda daripada satu kepala yang harus memperhatikan semuanya.</Takeaway>
       </section>
 
+      <Exercises num={6} questions={MULTI_HEAD_EXERCISES} />
+
       <section className="section" id="refs">
         <h2>
-          <span className="section-num">6</span>Referensi
+          <span className="section-num">7</span>Referensi
         </h2>
         <ul className="refs">
           <li>

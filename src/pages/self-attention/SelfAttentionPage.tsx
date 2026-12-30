@@ -1,5 +1,6 @@
 import { chapterNumber } from '../../chapters'
 import { BlockMap } from '../../components/BlockMap'
+import { Exercises } from '../../components/Exercises'
 import { Takeaway } from '../../components/Prose'
 import type { ChartTheme } from '../../lib/theme'
 import { ContextSection } from './ContextSection'
@@ -7,6 +8,7 @@ import { DesignSection } from './DesignSection'
 import { FormulaSection } from './FormulaSection'
 import { ScaleSection } from './ScaleSection'
 import { StepSection } from './StepSection'
+import { SELF_ATTENTION_EXERCISES } from './exercises'
 
 export function SelfAttentionPage({ theme }: { theme: ChartTheme }) {
   return (
@@ -75,9 +77,11 @@ export function SelfAttentionPage({ theme }: { theme: ChartTheme }) {
         <Takeaway>Self-attention adalah cara kata-kata “berdiskusi”: setiap kata memperbarui dirinya dengan mendengarkan kata lain.</Takeaway>
       </section>
 
+      <Exercises num={7} questions={SELF_ATTENTION_EXERCISES} />
+
       <section className="section" id="refs">
         <h2>
-          <span className="section-num">7</span>Referensi
+          <span className="section-num">8</span>Referensi
         </h2>
         <ul className="refs">
           <li>
